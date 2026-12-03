@@ -37,13 +37,18 @@ Los cambios solo existen en memoria: al recargar desaparecen. No se usa localSto
 
 1. `src/main.js`: monta App en #app.
 2. `src/data/bicicletas.js`: array de prueba y tipos disponibles.
-3. `src/App.vue`: estado con ref, filtros con computed y alta con push.
+3. `src/App.vue`: conecta el catálogo y el formulario con el composable.
 4. `src/components/BicicletaCard.vue`: recibe una bicicleta mediante props.
 5. `src/components/BicicletaForm.vue`: v-model, reactive, submit.prevent y evento crear.
 6. `src/utils/validacion.js`: reglas de validación independientes de Vue.
-7. `src/style.css`: estilos mobile-first.
+7. `src/composables/useBicicletas.js`: estado con `ref`, filtros con `computed` y alta con `push`.
+8. `src/style.css`: estilos mobile-first.
 
-El padre conserva el array. El formulario emite los datos y el padre añade el objeto con un ID único. No hace falta manipular el DOM para pintar las tarjetas. El único acceso directo al DOM mueve el foco al primer campo inválido por accesibilidad.
+El formulario emite los datos a `App.vue`. El componente llama a `crearBicicleta` y muestra la confirmación. El composable añade la bicicleta con un ID único y restablece los filtros. Cada llamada a `useBicicletas()` crea un catálogo independiente.
+
+Para comparar con la primera versión, ejecuta `git diff v0.1..features -- src/App.vue src/composables/useBicicletas.js`.
+
+No hace falta manipular el DOM para pintar las tarjetas. El único acceso directo al DOM mueve el foco al primer campo inválido por accesibilidad.
 
 ## Propuesta de progresión en clase
 
