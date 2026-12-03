@@ -42,8 +42,12 @@ h3 {
   color: #175331;
   padding: 0.8rem 1rem;
   min-height: 1.6em;
-  background: #54e7b9;
   border-radius: 0.4rem;
+
+}
+.confirmación-activa {
+  background: #e0f0eb;
+ 
 }
 .distribucion {
   display: grid;

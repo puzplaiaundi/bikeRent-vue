@@ -41,7 +41,7 @@ function crearBicicleta(datos) {
   </header>
   <main class="contenedor">
     <p class="aviso">Ejemplo en memoria: al recargar la página se recuperan las seis bicicletas iniciales.</p>
-    <p role="status" class="confirmacion">{{ mensaje }}</p>
+    <p role="status" class="confirmacion" :class="{'confirmación-activa':mensaje}">{{ mensaje }}</p>
     <div class="distribucion">
       <section aria-labelledby="titulo-catalogo">
         <h2 id="titulo-catalogo">Catálogo de bicicletas</h2>
