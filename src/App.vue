@@ -4,11 +4,16 @@ import BicicletaCard from './components/BicicletaCard.vue'
 import BicicletaForm from './components/BicicletaForm.vue'
 import { bicicletasIniciales, tipos } from './data/bicicletas.js'
 
-// Datos locales: no hay peticiones HTTP ni almacenamiento persistente.
+//Creación de los datos reactivos y de la función para crear bicicletas. Se hace una copia de los datos iniciales para que no se modifiquen.
 const bicicletas = ref(bicicletasIniciales.map(bicicleta => ({ ...bicicleta })))
 const tipoSeleccionado = ref('')
 const busqueda = ref('')
 const mensaje = ref('')
+// Calcula el id en la carga. 
+// Este ejemplo no es una buena solución para calcular el id, 
+// ya que si se eliminan bicicletas, el id puede repetirse. 
+// En un caso real, lo ideal sería que el backend generara el id.
+
 let siguienteId = Math.max(...bicicletasIniciales.map(bicicleta => bicicleta.id)) + 1
 
 const bicicletasVisibles = computed(() => bicicletas.value.filter(bicicleta => {
@@ -20,8 +25,8 @@ const bicicletasVisibles = computed(() => bicicletas.value.filter(bicicleta => {
 function crearBicicleta(datos) {
   bicicletas.value.push({ id: siguienteId++, ...datos })
   // Restablecemos filtros para que siempre se vea la bicicleta creada.
-  tipoSeleccionado.value = ''
-  busqueda.value = ''
+/*   tipoSeleccionado.value = ''
+  busqueda.value = '' */
   mensaje.value = `Bicicleta «${datos.nombre}» añadida. Se han restablecido los filtros.`
 }
 </script>
