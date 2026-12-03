@@ -5,22 +5,31 @@ import BicicletaForm from './components/BicicletaForm.vue'
 import { bicicletasIniciales, tipos } from './data/bicicletas.js'
 
 //Creación de los datos reactivos y de la función para crear bicicletas. Se hace una copia de los datos iniciales para que no se modifiquen.
-const bicicletas = ref(bicicletasIniciales.map(bicicleta => ({ ...bicicleta })))
-const tipoSeleccionado = ref('')
-const busqueda = ref('')
-const mensaje = ref('')
+const bicicletas = ref(bicicletasIniciales.map(bicicleta => ({ ...bicicleta })));
+const tipoSeleccionado = ref('');
+const busqueda = ref('');
+const mensaje = ref('');
 // Calcula el id en la carga. 
 // Este ejemplo no es una buena solución para calcular el id, 
 // ya que si se eliminan bicicletas, el id puede repetirse. 
 // En un caso real, lo ideal sería que el backend generara el id.
+const ids = bicicletasIniciales.map(bicicleta => bicicleta.id);
 
-let siguienteId = Math.max(...bicicletasIniciales.map(bicicleta => bicicleta.id)) + 1
+let siguienteId = Math.max(...ids) + 1;
 
-const bicicletasVisibles = computed(() => bicicletas.value.filter(bicicleta => {
-  const coincideTipo = !tipoSeleccionado.value || bicicleta.tipo === tipoSeleccionado.value
-  const coincideNombre = bicicleta.nombre.toLocaleLowerCase('es').includes(busqueda.value.trim().toLocaleLowerCase('es'))
-  return coincideTipo && coincideNombre
-}))
+function filtrarBicicletas(catalogo, tipo, busqueda) {
+  const textoBuscado = busqueda.trim().toLowerCase()
+  return catalogo.filter(bicicleta => {
+    const coincideTipo = tipo === '' || bicicleta.tipo === tipo
+    const coincideNombre = bicicleta.nombre.toLowerCase().includes(textoBuscado)
+
+    return coincideTipo && coincideNombre
+  })
+}
+
+const bicicletasVisibles = computed(() => {
+  return filtrarBicicletas(bicicletas.value, tipoSeleccionado.value, busqueda.value)
+})
 
 function crearBicicleta(datos) {
   bicicletas.value.push({ id: siguienteId++, ...datos })
