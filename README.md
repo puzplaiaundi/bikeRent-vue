@@ -56,9 +56,6 @@ El padre conserva el array. El formulario emite los datos y el padre añade el o
 
 Prueba manual: envía el formulario vacío; comprueba el foco y errores. Intenta un nombre de dos letras y un precio negativo o con tres decimales. Crea una bicicleta válida con un filtro activo: debe aparecer y el total debe subir a siete. Vuelve a filtrar y recarga para comprobar que se recuperan las seis iniciales.
 
-## Más adelante: Flask
-
-Sustituir la copia del array inicial por una petición GET y el alta por una petición POST. Incorporar estados de carga y error y repetir las validaciones en el servidor. No se incluye aún esta integración.
 
 ## Subir a GitHub
 
